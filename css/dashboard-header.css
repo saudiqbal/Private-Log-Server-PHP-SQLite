@@ -232,18 +232,16 @@ display: block;
 }
 /** ===== Drop Down Button Clickable ===== **/
 .dropbtnClickable {
-font-size: 1.3rem;
-font-weight: 500;
-color: white;
-padding: 10px 4px;
 border: none;
 cursor: pointer;
 }
-.dropbtnClickable::after {
-margin-left: 10px;
+.dropbtnClickable.icon-link {
 display: inline-block;
-content: "\25BC";
-transition: transform 0.3s;
+align-items: center;
+justify-content: center;
+}
+.dropbtnClickable.icon-link svg {
+pointer-events: none;
 }
 .dropdownClickable {
 position: relative;
