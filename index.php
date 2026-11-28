@@ -136,7 +136,7 @@ return diskcode;
 <header class="commonnavbar">
 <div class="nav-left">
 <div class="dropdownClickable">
-<span class="dropbtnClickable nav-logo icon-link">Log Server <svg width="16" height="16" viewBox="0 0 100 100"><polygon points="15,20 85,20 50,80" fill="currentColor" /></polygon></svg></span>
+<span class="dropbtnClickable nav-logo">Log Server</span>
 <div class="dropdownClickable-content">
 <a href="https://www.google.com">Google</a>
 <a href="https://www.youtube.com">YouTube</a>
