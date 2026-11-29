@@ -219,7 +219,6 @@ display: block;
 padding: 0.75rem 1rem;
 border-bottom: 1px solid #e2e8f0;
 }
-
 .main-row td {
 display: flex;
 justify-content: space-between;
@@ -415,58 +414,6 @@ border-bottom-left-radius: 0;
 border-left: 0px;
 }
 /** ===== End Pagination ===== **/
-.blinkingdot {
--webkit-animation: 1s blink ease infinite;
--moz-animation: 1s blink ease infinite;
--ms-animation: 1s blink ease infinite;
--o-animation: 1s blink ease infinite;
-animation: 1s blink ease infinite;
-}
-
-@keyframes "blink" {
-from, to {
-opacity: 0;
-}
-50% {
-opacity: 1;
-}
-}
-
-@-moz-keyframes blink {
-from, to {
-opacity: 0;
-}
-50% {
-opacity: 1;
-}
-}
-
-@-webkit-keyframes "blink" {
-from, to {
-opacity: 0;
-}
-50% {
-opacity: 1;
-}
-}
-
-@-ms-keyframes "blink" {
-from, to {
-opacity: 0;
-}
-50% {
-opacity: 1;
-}
-}
-
-@-o-keyframes "blink" {
-from, to {
-opacity: 0;
-}
-50% {
-opacity: 1;
-}
-}
 /* ===== MOBILE ===== */
 @media screen and (max-width: 640px) {
 .nav-menu-btn {
