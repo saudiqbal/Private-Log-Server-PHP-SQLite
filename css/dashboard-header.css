@@ -205,8 +205,13 @@ overflow: hidden;
 padding: 2px 2px;
 }
 /* Mobile Card Layout (Optional: stacks cells below 600px) */
-@media (max-width: 600px) {
-thead {
+@media screen and (max-width: 640px) {
+.serverDataTableheader tr {
+display: block;
+height: 40px;
+background: #818181;
+}
+.serverDataTableheader th {
 display: none;
 }
 .main-row {
@@ -224,7 +229,7 @@ border: none;
 .main-row td::before {
 content: attr(data-label);
 font-weight: 600;
-color: #64748b;
+color: #a1a1a1;
 }
 .detail-row, .detail-row td {
 display: block;

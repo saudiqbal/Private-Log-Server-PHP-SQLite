@@ -183,7 +183,7 @@ echo <<<HTML
 <div class="table-wrapper">
 <table id="serverDataTable">
 <thead style="cursor: pointer;">
-<tr id="DataTableTitle">
+<tr id="DataTableTitle" class="serverDataTableheader">
 <th style="width: 10px;"></th>
 <th>Status</th>
 <th>Timestamp</th>
