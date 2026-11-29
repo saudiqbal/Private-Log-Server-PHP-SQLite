@@ -81,7 +81,6 @@ if ($EventLogNotification)
 	$dbEventLog = new PDO('sqlite:db/EventLog.db');
 	$dbEventLog->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
 	$dbEventLog->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-	$dbEventLog->exec('PRAGMA journal_mode = WAL;');
 	$dbEventLog->exec('PRAGMA synchronous = NORMAL;');
 	$stmt = $dbEventLog->prepare('INSERT INTO EventTable (Title, Message, DATE, IP, User, P) VALUES (:Title , :Message, :Date, :IP, :User, :Priority)');
 	$stmt->bindValue(':Title', $title);
