@@ -206,12 +206,12 @@ padding: 2px 2px;
 }
 /* Mobile Card Layout (Optional: stacks cells below 600px) */
 @media screen and (max-width: 640px) {
-.serverDataTableheader tr {
+#DataTableTitle {
 display: block;
 height: 40px;
 background: #818181;
 }
-.serverDataTableheader th {
+.serverDataTableheader {
 display: none;
 }
 .main-row {

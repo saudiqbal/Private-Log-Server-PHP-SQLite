@@ -195,12 +195,12 @@ if(!empty($total_pages))
 echo <<<HTML
 <div class="table-wrapper">
 <table id="serverDataTable">
-<thead style="cursor: pointer;">
-<tr id="DataTableTitle" class="serverDataTableheader">
-<th style="width: 10px;"></th>
-<th>Status</th>
-<th>Timestamp</th>
-<th>IP</th>
+<thead>
+<tr id="DataTableTitle">
+<th style="width: 10px;" class="serverDataTableheader"></th>
+<th class="serverDataTableheader">Status</th>
+<th class="serverDataTableheader">Timestamp</th>
+<th class="serverDataTableheader">IP</th>
 </tr>
 </thead>
 <tbody>
