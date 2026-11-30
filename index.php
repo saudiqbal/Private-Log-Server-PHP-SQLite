@@ -148,7 +148,7 @@ return diskcode;
 <div class="nav-right">
 <button class="nav-menu-btn" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg></button>
 <span class="navlinks">
-<a href="/" class="nav-link">Home</a>
+<a href="./" class="nav-link">Home</a>
 </span>
 </div>
 </header>
@@ -167,17 +167,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['search'])) {
 $db = new PDO("sqlite:db/EventLog.db");
 if (($searchactive ?? false) === true)
 {
-	$result = $db->prepare('SELECT Title, Message, IP FROM EventTable WHERE Title LIKE :search OR Message LIKE :search OR IP LIKE :search OR User LIKE :search');
+	if(!isset($_GET['totalresults']))
+	{
+	$result = $db->prepare('SELECT COUNT(*) FROM EventTable WHERE Title LIKE :search OR Message LIKE :search OR IP LIKE :search OR User LIKE :search');
 	$result->execute([':search' => '%' . $searchTerm . '%']);
-	$rows = $result->fetchAll(PDO::FETCH_ASSOC);
+	$total_pages = $result->fetchColumn();
+	}
 }
 else
 {
-	$result = $db->query("SELECT rowid FROM EventTable");
-	$rows = $result->fetchAll();
+	if(!isset($_GET['totalresults']))
+	{
+	$total_pages = $db->query("SELECT count(*) FROM EventTable")->fetchColumn();
+	}
 }
-$total_pages = count($rows);
-if(!empty($rows))
+if(isset($_GET['totalresults']))
+{
+	if(preg_match('/[^0-9]/', $_GET['totalresults']))
+	{
+		echo 'Error: 1820-7BRO-2D6M-D5SL-BP3C-T7NK';
+		exit;
+	}
+	$total_pages = $_GET['totalresults'];
+}
+if(!empty($total_pages))
 {
 echo <<<HTML
 <div class="table-wrapper">
@@ -407,11 +420,11 @@ echo "<nav class=\"pagination_keyboard\">\n";
 echo "<div class=\"pagination_style\">\n";
 if (($searchactive ?? false) === true)
 {
-	echo pagination($total_pages,$limit,$page,$_SERVER["PHP_SELF"]."?search=$searchTerm&page=",$adjacents);
+	echo pagination($total_pages,$limit,$page,$_SERVER["PHP_SELF"]."?search=$searchTerm&totalresults=$total_pages&page=",$adjacents);
 }
 else
 {
-	echo pagination($total_pages,$limit,$page,$_SERVER["PHP_SELF"]."?page=",$adjacents);
+	echo pagination($total_pages,$limit,$page,$_SERVER["PHP_SELF"]."?totalresults=$total_pages&page=",$adjacents);
 }
 }
 else
