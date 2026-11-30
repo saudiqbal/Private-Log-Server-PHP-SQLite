@@ -178,7 +178,7 @@ else
 {
 	if(!isset($_GET['totalresults']))
 	{
-	$total_pages = $db->query("SELECT count(*) FROM EventTable")->fetchColumn();
+	$total_pages = $db->query("SELECT COUNT(*) FROM EventTable")->fetchColumn();
 	}
 }
 if(isset($_GET['totalresults']))
