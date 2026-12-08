@@ -135,13 +135,30 @@ return diskcode;
 <body>
 <header class="commonnavbar">
 <div class="nav-left">
-<div class="dropdownClickable">
-<span class="dropbtnClickable nav-logo">Log Server</span>
-<div class="dropdownClickable-content">
-<a href="https://www.google.com">Google</a>
-<a href="https://www.youtube.com">YouTube</a>
-<a href="https://www.github.com">Other Services</a>
-</div>
+<div class="g-menu-container">
+<!-- Main Trigger Button -->
+<button class="g-menu-btn nav-logo" id="GmainMenuBtn">Log Server &#9662;&#65038;</button>
+<!-- Level 1 Dropdown -->
+<ul class="g-dropdown" id="GmainDropdown">
+	<!-- Item with Level 2 Submenu -->
+	<li class="g-dropdown-item">
+		<button class="g-submenu-toggle g-arrow">Timespan</button>
+		<ul class="g-dropdown">
+			<li class="g-dropdown-item"><a href="?specialrequest=today">Today</a></li>
+			<li class="g-dropdown-item"><a href="?specialrequest=yesterday">Yesterday</a></li>
+			<li class="g-dropdown-item"><a href="?specialrequest=month">This Month</a></li>
+		</ul>
+	</li>
+	<!-- Another Item with Level 2 Submenu -->
+	<li class="g-dropdown-item">
+		<button class="g-submenu-toggle g-arrow">Priority</button>
+		<ul class="g-dropdown">
+			<li class="g-dropdown-item"><a href="?specialrequest=error">Error</a></li>
+			<li class="g-dropdown-item"><a href="?specialrequest=warning">Warning</a></li>
+			<li class="g-dropdown-item"><a href="?specialrequest=info">Info</a></li>
+		</ul>
+	</li>
+</ul>
 </div>
 <form action="index.php" method="GET"><input name="search" placeholder='Search...' class='search-input' type='search' autocomplete="off"></form>
 </div>
@@ -177,9 +194,42 @@ if (($searchactive ?? false) === true)
 else
 {
 	if(!isset($_GET['totalresults']))
-	{
-	$total_pages = $db->query("SELECT COUNT(*) FROM EventTable")->fetchColumn();
-	}
+		if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET['specialrequest']))
+		{
+			if ($_GET['specialrequest'] == 'today')
+			{
+				$total_pages = $db->query("SELECT COUNT(*) FROM EventTable WHERE Date >= '".strtotime(date("Y-m-d").' 00:00:00')."' AND Date <= '".strtotime(date("Y-m-d").' 23:59:59')."'")->fetchColumn();
+			}
+			elseif ($_GET['specialrequest'] == 'yesterday')
+			{
+				$total_pages = $db->query("SELECT COUNT(*) FROM EventTable WHERE Date >= '".strtotime(date("Y-m-d", strtotime("-1 day")).' 00:00:00')."' AND Date <= '".strtotime(date("Y-m-d", strtotime("-1 day")).' 23:59:59')."'")->fetchColumn();
+			}
+			elseif ($_GET['specialrequest'] == 'month')
+			{
+				$total_pages = $db->query("SELECT COUNT(*) FROM EventTable WHERE Date >= '".strtotime(date("Y-m").'-01 00:00:00')."'")->fetchColumn();
+			}
+			elseif ($_GET['specialrequest'] == 'error')
+			{
+				$total_pages = $db->query("SELECT COUNT(*) FROM EventTable WHERE (P GLOB '*[0-9]*' AND CAST(P AS INTEGER) > '7') OR P = 'error'")->fetchColumn();
+			}
+			elseif ($_GET['specialrequest'] == 'warning')
+			{
+				$total_pages = $db->query("SELECT COUNT(*) FROM EventTable WHERE (P GLOB '*[0-9]*' AND CAST(P AS INTEGER) >= '4' AND CAST(P AS INTEGER) <= '7') OR P = 'warning'")->fetchColumn();
+			}
+			elseif ($_GET['specialrequest'] == 'info')
+			{
+				$total_pages = $db->query("SELECT COUNT(*) FROM EventTable WHERE (P GLOB '*[0-9]*' AND CAST(P AS INTEGER) >= '0' AND CAST(P AS INTEGER) <= '3') OR P = 'info'")->fetchColumn();
+			}
+			else
+			{
+				echo 'Invalid request';
+				exit;
+			}
+		}
+		else
+		{
+			$total_pages = $db->query("SELECT COUNT(*) FROM EventTable")->fetchColumn();
+		}
 }
 if(isset($_GET['totalresults']))
 {
@@ -230,7 +280,42 @@ if (($searchactive ?? false) === true)
 }
 else
 {
+	if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET['specialrequest']))
+	{
+		if ($_GET['specialrequest'] == 'today')
+		{
+			$result = $db->query("SELECT Title, Message, Date, IP, User, P FROM EventTable WHERE Date >= '".strtotime(date("Y-m-d").' 00:00:00')."' AND Date <= '".strtotime(date("Y-m-d").' 23:59:59')."' ORDER BY rowid DESC LIMIT '$start', '$limit'");
+		}
+		elseif ($_GET['specialrequest'] == 'yesterday')
+		{
+			$result = $db->query("SELECT Title, Message, Date, IP, User, P FROM EventTable WHERE Date >= '".strtotime(date("Y-m-d", strtotime("-1 day")).' 00:00:00')."' AND Date <= '".strtotime(date("Y-m-d", strtotime("-1 day")).' 23:59:59')."' ORDER BY rowid DESC LIMIT '$start', '$limit'");
+		}
+		elseif ($_GET['specialrequest'] == 'month')
+		{
+			$result = $db->query("SELECT Title, Message, Date, IP, User, P FROM EventTable WHERE Date >= '".strtotime(date("Y-m").'-01 00:00:00')."' ORDER BY rowid DESC LIMIT '$start', '$limit'");
+		}
+		elseif ($_GET['specialrequest'] == 'error')
+		{
+			$result = $db->query("SELECT Title, Message, Date, IP, User, P FROM EventTable WHERE (P GLOB '*[0-9]*' AND CAST(P AS INTEGER) > '7') OR P = 'error' ORDER BY rowid DESC LIMIT '$start', '$limit'");
+		}
+		elseif ($_GET['specialrequest'] == 'warning')
+		{
+			$result = $db->query("SELECT Title, Message, Date, IP, User, P FROM EventTable WHERE (P GLOB '*[0-9]*' AND CAST(P AS INTEGER) >= '4' AND CAST(P AS INTEGER) <= '7') OR P = 'warning' ORDER BY rowid DESC LIMIT '$start', '$limit'");
+		}
+		elseif ($_GET['specialrequest'] == 'info')
+		{
+			$result = $db->query("SELECT Title, Message, Date, IP, User, P FROM EventTable WHERE (P GLOB '*[0-9]*' AND CAST(P AS INTEGER) >= '0' AND CAST(P AS INTEGER) <= '3') OR P = 'info' ORDER BY rowid DESC LIMIT '$start', '$limit'");
+		}
+		else
+		{
+			echo 'Error: 02XR-6H5L-DX78-NFFA-ZXYX-DJ1S';
+			exit;
+		}
+	}
+	else
+	{
 	$result = $db->query("SELECT Title, Message, Date, IP, User, P FROM EventTable ORDER BY rowid DESC LIMIT '$start', '$limit'");
+	}
 }
 
 foreach($result as $row) {
@@ -424,7 +509,21 @@ if (($searchactive ?? false) === true)
 }
 else
 {
-	echo pagination($total_pages,$limit,$page,$_SERVER["PHP_SELF"]."?totalresults=$total_pages&page=",$adjacents);
+	if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET['specialrequest']))
+	{
+		$specialrequest = $_GET['specialrequest'];
+		if(preg_match('/[^a-zA-Z0-9\s]/', $specialrequest))
+			{
+				echo 'Error: 426V-1FZQ-YGN6-J407-RXRC-QZGS';
+				exit;
+			}
+		$specialrequest = '&specialrequest='.$specialrequest;
+	}
+	else
+	{
+		$specialrequest = NULL;
+	}
+	echo pagination($total_pages,$limit,$page,$_SERVER["PHP_SELF"]."?totalresults=$total_pages$specialrequest&page=",$adjacents);
 }
 }
 else
@@ -541,11 +640,36 @@ function toggleRow(row) {
 }
 </script>
 <script>
-const btn = document.querySelector(".nav-menu-btn");
-const nav = document.querySelector(".navlinks");
-btn.addEventListener("click", () => {
-const isOpen = nav.classList.toggle("open");
-btn.setAttribute("aria-expanded", isOpen);
+document.addEventListener('DOMContentLoaded', () => {
+	const mainBtn = document.getElementById('GmainMenuBtn');
+	const GmainDropdown = document.getElementById('GmainDropdown');
+	// 1. Toggle main menu visibility
+	mainBtn.addEventListener('click', (e) => {
+		e.stopPropagation(); // Prevents instant closing via window click
+		GmainDropdown.classList.toggle('g-show');
+	});
+	// 2. Handle submenus on click
+	document.querySelectorAll('.g-submenu-toggle').forEach(button => {
+		button.addEventListener('click', (e) => {
+			e.stopPropagation(); // Prevents event from bubbling up to parent items
+			const currentSubmenu = button.nextElementSibling;
+			const parentMenu = button.closest('.g-dropdown');
+			// Close sibling submenus at the same level
+			parentMenu.querySelectorAll('.g-dropdown.g-show').forEach(openMenu => {
+				if (openMenu !== currentSubmenu && !openMenu.contains(currentSubmenu)) {
+					openMenu.classList.remove('g-show');
+				}
+			});
+			// Toggle the clicked submenu
+			currentSubmenu.classList.toggle('g-show');
+		});
+	});
+	// 3. Close everything when clicking outside the menu
+	window.addEventListener('click', () => {
+		document.querySelectorAll('.g-dropdown.g-show').forEach(openMenu => {
+			openMenu.classList.remove('g-show');
+		});
+	});
 });
 </script>
 </body>
