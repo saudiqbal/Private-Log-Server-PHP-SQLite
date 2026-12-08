@@ -4,6 +4,8 @@ Main article: https://saudiqbal.github.io/PHP/Private-Log-Server-PHP-SQLite-Self
 
 Demo: https://saudiqbal.github.io/PHP/LogServerExample.html
 
+[2026-12-18] Added options to view in different categories
+
 [2026-11-17] Added dark theme
 
 [2026-11-16] Added search functionality
