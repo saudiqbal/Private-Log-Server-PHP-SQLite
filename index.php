@@ -640,6 +640,14 @@ function toggleRow(row) {
 }
 </script>
 <script>
+const btn = document.querySelector(".nav-menu-btn");
+const nav = document.querySelector(".navlinks");
+btn.addEventListener("click", () => {
+const isOpen = nav.classList.toggle("open");
+btn.setAttribute("aria-expanded", isOpen);
+});
+</script>
+<script>
 document.addEventListener('DOMContentLoaded', () => {
 	const mainBtn = document.getElementById('GmainMenuBtn');
 	const GmainDropdown = document.getElementById('GmainDropdown');
