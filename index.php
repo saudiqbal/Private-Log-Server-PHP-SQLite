@@ -1,6 +1,6 @@
 <?php
 $startTime = array_sum(explode(' ', microtime()));
-header("Cache-Control: no-store, no-cache, must-revalidate");
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 
 $HDD_info=shell_exec('df -k / | awk \'NR==2 {print $2, $3, $4}\' | tr -d \'\n\'');
 [$dt, $du, $df] = explode(' ', $HDD_info);
