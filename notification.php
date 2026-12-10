@@ -63,7 +63,7 @@ $message = isset($_GET['message']) ? GlobalXSSFilter($_GET['message']) : NULL;
 if (isset($_GET['priority']))
 {
 	$priority = $_GET['priority'];
-	if(preg_match('/[^a-zA-Z0-9\s]/', $priority))
+	if(preg_match('/[^a-zA-Z0-9-\s]/', $priority))
 	{
 		echo 'Error: G6GE-A8AU-06HB-RQCZ-XBRG-R1M5';
 		exit;

@@ -62,7 +62,7 @@ $message = isset($data['message']) ? GlobalXSSFilter($data['message']) : NULL;
 if (isset($data['priority']))
 {
 	$priority = $data['priority'];
-	if(preg_match('/[^a-zA-Z0-9\s]/', $priority))
+	if(preg_match('/[^a-zA-Z0-9-\s]/', $priority))
 	{
 		echo 'Error: J0P6-B2NO-DRYC-Z768-CQOW-Y8C1';
 		exit;
